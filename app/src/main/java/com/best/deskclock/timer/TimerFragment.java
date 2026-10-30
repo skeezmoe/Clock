@@ -118,7 +118,7 @@ public final class TimerFragment extends DeskClockFragment implements RunnableFr
                      KEY_SORT_TIMER, KEY_ENABLE_TIMER_SORTING_BY_CATEGORY, KEY_SWITCH_TO_NEW_TIMER_CATEGORY,
                      KEY_DISPLAY_ACTIVE_TIMER_BADGE, KEY_DELETE_TIMERS_WITH_CATEGORY, KEY_DISPLAY_TIMER_CATEGORY_NAVIGATION_BUTTONS,
                      KEY_DISPLAY_TIMER_STATE_INDICATOR, KEY_RUNNING_TIMER_INDICATOR_COLOR, KEY_PAUSED_TIMER_INDICATOR_COLOR,
-                     KEY_EXPIRED_TIMER_INDICATOR_COLOR, KEY_MISSED_TIMER_INDICATOR_COLOR -> {
+                     KEY_EXPIRED_TIMER_INDICATOR_COLOR, KEY_MISSED_TIMER_INDICATOR_COLOR, KEY_DISPLAY_TIMER_EDIT_BUTTON  -> {
 
                     mAreSettingsChanged = true;
 
@@ -1280,6 +1280,7 @@ public final class TimerFragment extends DeskClockFragment implements RunnableFr
             : ClockUtils.get12ModeFormat(false, 0.8f, amPmTypeface, "sans-serif", Typeface.ITALIC, false);
 
         mSettings.isSingleTimerMode = SettingsDAO.isSingleTimerModeEnabled(getPrefs());
+        mSettings.isUsingButtonToEditTimers = SettingsDAO.isUsingButtonToEditTimers(getPrefs());
         mSettings.isCompactTimersDisplayed = SettingsDAO.isCompactTimersDisplayed(getPrefs());
         mSettings.savedTimerOrder = getPrefs().getString(KEY_TIMER_ORDER, null);
         mSettings.isDeleteButtonDisplayed = SettingsDAO.isTimerDeleteButtonDisplayed(getPrefs());
