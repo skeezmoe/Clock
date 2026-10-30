@@ -48,6 +48,9 @@ public class TimerSettings {
     /** True if left and right navigation buttons are displayed to cycle through category tabs. */
     public boolean areCategoryNavigationButtonsDisplayed;
 
+    /** True if using a button to edit Timers. */
+    public boolean isUsingButtonToEditTimers;
+
     // --- Indicator colors ---
 
     /** The color representing a paused timer. */
