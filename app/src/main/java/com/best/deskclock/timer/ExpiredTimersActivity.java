@@ -521,6 +521,7 @@ public class ExpiredTimersActivity extends BaseActivity implements SensorEventLi
         final View addTimeButton;
         final View resetButton;
         final View playPauseButton;
+        final View editButton;
         final View stopButton;
 
         if (useCompactLayout) {
@@ -536,6 +537,7 @@ public class ExpiredTimersActivity extends BaseActivity implements SensorEventLi
             resetButton = compactBinding.resetButton;
             playPauseButton = compactBinding.playPauseButton;
             stopButton = compactBinding.stopButton;
+            editButton = compactBinding.editButton;
         } else {
             TimerItemBinding normalBinding = TimerItemBinding.inflate(
                 getLayoutInflater(), mBinding.expiredTimersList, false);
@@ -549,6 +551,7 @@ public class ExpiredTimersActivity extends BaseActivity implements SensorEventLi
             resetButton = normalBinding.resetButton;
             playPauseButton = normalBinding.playPauseButton;
             stopButton = null;
+            editButton = normalBinding.editButton;
         }
 
         timerView.checkIsLandscapePhone(isLandscape() && !isTablet());
@@ -576,6 +579,7 @@ public class ExpiredTimersActivity extends BaseActivity implements SensorEventLi
 
         // Add logic to hide the "Reset" buttons
         resetButton.setVisibility(INVISIBLE);
+        editButton.setVisibility(INVISIBLE);
 
         // Add logic to the "Stop" button
         View.OnClickListener resetOrDeleteExpiredTimersListener = v -> {

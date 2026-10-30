@@ -231,6 +231,7 @@ public class PreferencesKeys {
     public static final String KEY_ENABLE_TIMER_PROXIMITY_SENSOR = "key_enable_timer_proximity_sensor";
     public static final String KEY_TIMER_LIVE_UPDATE_NOTIFICATIONS = "key_timer_live_update_notifications";
     public static final String KEY_TIMER_METRIC_NOTIFICATIONS = "key_timer_metric_notifications";
+    public static final String KEY_DISPLAY_TIMER_EDIT_BUTTON = "key_display_timer_edit_button";
 
     // *********************************
     // ** TIMER DISPLAY CUSTOMIZATION **

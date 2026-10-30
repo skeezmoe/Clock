@@ -84,6 +84,7 @@ public abstract class BaseTimerItem extends ConstraintLayout {
     protected abstract View getIndicatorState();
     protected abstract BaseProgressIndicator<?> getProgressIndicator();
     protected abstract View getResetButton();
+    protected abstract View getEditButton();
     protected abstract View getDeleteButton();
     protected abstract MaterialButton getPlayPauseButton();
 
@@ -311,16 +312,19 @@ public abstract class BaseTimerItem extends ConstraintLayout {
 
                 case PAUSED -> {
                     getResetButton().setVisibility(VISIBLE);
+                    getEditButton().setVisibility(INVISIBLE);
                     getPlayPauseButton().setIcon(mIconPlay);
                 }
 
                 case RUNNING -> {
                     getResetButton().setVisibility(VISIBLE);
+                    getEditButton().setVisibility(INVISIBLE);
                     getPlayPauseButton().setIcon(mIconPause);
                 }
 
                 case EXPIRED, MISSED -> {
                     getResetButton().setVisibility(INVISIBLE);
+                    getEditButton().setVisibility(INVISIBLE);
                     getPlayPauseButton().setIcon(deleteAfterUse ? mIconDelete : mIconStop);
                 }
             }
